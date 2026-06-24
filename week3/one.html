@@ -1,0 +1,66 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Todo List</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+
+  <body>
+    <h1>Todo list</h1>
+    <div id="todos">
+      <div id="todo-1">
+        <h4>1. Take class</h4>
+        <button onclick="deleteTodo(1)">Delete!</button>
+      </div>
+      <div id="todo-2">
+        <h4>2. Go out to eat</h4>
+        <button onclick="deleteTodo(2)">Delete!</button>
+      </div>
+    </div>
+    <div>
+      <input id="inp" type="text" />
+      <button onclick="addTodo()">Add Todo</button>
+    </div>
+
+    <script>
+      let ctr = 3;
+      function addTodo() {
+        // text value
+        const inputEl = document.getElementById("inp");
+        const val = inputEl.value;
+
+        // div element
+        const newDiv = document.createElement("div");
+        newDiv.setAttribute("id", "todo-" + ctr);
+        newDiv.style.display = "flex";
+        newDiv.style.gap = "10px";
+        newDiv.style.alignItems = "center";
+
+        // heading of task
+        const newTask = document.createElement("h4");
+        newTask.textContent = ctr + ". " + val;
+
+        // delete button
+        const btn = document.createElement("button");
+        btn.textContent = "Delete!";
+        btn.setAttribute("onclick", "deleteTodo(" + ctr + ")");
+        btn.style.width = "60px";
+        btn.style.height = "20px";
+
+        // append the elements
+        newDiv.appendChild(newTask);
+        newDiv.appendChild(btn);
+
+        // append the new div
+        document.getElementById("todos").appendChild(newDiv);
+        ctr++;
+        inputEl.value = "";
+      }
+      function deleteTodo(index) {
+        const element = document.getElementById("todo-" + index);
+        element.parentNode.removeChild(element);
+      }
+    </script>
+  </body>
+</html>

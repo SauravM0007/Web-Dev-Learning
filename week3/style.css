@@ -1,0 +1,11 @@
+#todo-1,
+#todo-2 {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.btn {
+  height: 30px;
+  width: 80px;
+}

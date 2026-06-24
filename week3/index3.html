@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+  </head>
+  <body>
+    <div id="parent">
+      <input type="text" placeholder="type the task..." />
+      <button onclick="addTodo()">Add Todo!</button>
+    </div>
+
+    <script>
+      let ctr = 1;
+      function deleteTodo(index) {
+        const element = document.getElementById(index);
+        element.parentNode.removeChild(element);
+      }
+
+      function addTodo() {
+        const inputEl = document.querySelector("input");
+        const inputValue = inputEl.value;
+
+        const newDiv = document.createElement("div");
+        newDiv.setAttribute("id", ctr);
+        newDiv.innerHTML =
+          "<div>" +
+          inputValue +
+          "</div> <button onclick='deleteTodo(" +
+          ctr +
+          ")'>Delete!</button>";
+        newDiv.style.display = "flex";
+        newDiv.style.gap = "10px";
+
+        const parentElement = document.getElementById("parent");
+        parentElement.appendChild(newDiv);
+        ctr = ctr + 1;
+      }
+    </script>
+  </body>
+</html>
