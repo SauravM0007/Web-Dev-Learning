@@ -1,0 +1,3 @@
+In Scripts we can add many script to make them runnable in terminal for ex.:- start(use as npm run start) but it is not necessary that i write start i can write any thin and it will run the file.
+Deploying an external package to the npm registry.
+NPM Registry is the place where developers can publish/reisgter their external packages they created.
